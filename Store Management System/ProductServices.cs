@@ -2,18 +2,19 @@
 {
     public class ProductServices
     {
-        List<Product> products = new List<Product>();
-        private bool Add(Product product)
+         public static List<Product> products = new List<Product>();
+        public bool Add(Product product)
         {
             foreach (var item in products)
             {
-                if (product.Id == item.Id)
+                if (item.Id == product.Id)
+                    throw new MyException();
                     return false;
             }
             products.Add(product);
             return true;
         }
-        private bool Remove<T>(T value)
+        public bool Remove<T>(T value)
         {
             foreach (var item in products)
             {
@@ -34,7 +35,7 @@
             }
             return false;
         }
-        private Product Find<T>(T value)
+        public Product Find<T>(T value)
         {
             foreach (var item in products)
             {
@@ -88,6 +89,27 @@
             {
                 Console.WriteLine($"Name : {item.Name} | Price : {item.Price} | Stock : {item.Stock} | Category : {item.Category}");
             }
+        }
+        public bool IncreaseStock<T>(T id ,T name, int count)
+        {
+           foreach( var item in products)
+            {
+                if(id is int index)
+                {
+                    if (item.Id == index)
+                       item.Stock += count;
+                    return true;
+                }
+                if (name is string idnex1)
+                {
+                    if (item.Name == idnex1)
+                    {
+                        item.Stock += count;
+                        return true;
+                    }
+                }
+            }
+            return false;
         }
 
     }
