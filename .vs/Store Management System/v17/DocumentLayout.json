@@ -3,20 +3,20 @@
   "WorkspaceRootPath": "H:\\C# Project for GitHub\\Store Management System\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{48C336A3-7422-4769-90A2-09FE28C38EDE}|Store Management System\\Store Management System.csproj|h:\\c# project for github\\store management system\\store management system\\productservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{48C336A3-7422-4769-90A2-09FE28C38EDE}|Store Management System\\Store Management System.csproj|solutionrelative:store management system\\productservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{48C336A3-7422-4769-90A2-09FE28C38EDE}|Store Management System\\Store Management System.csproj|h:\\c# project for github\\store management system\\store management system\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{48C336A3-7422-4769-90A2-09FE28C38EDE}|Store Management System\\Store Management System.csproj|solutionrelative:store management system\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{48C336A3-7422-4769-90A2-09FE28C38EDE}|Store Management System\\Store Management System.csproj|h:\\c# project for github\\store management system\\store management system\\myexception.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{48C336A3-7422-4769-90A2-09FE28C38EDE}|Store Management System\\Store Management System.csproj|solutionrelative:store management system\\myexception.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{48C336A3-7422-4769-90A2-09FE28C38EDE}|Store Management System\\Store Management System.csproj|h:\\c# project for github\\store management system\\store management system\\product.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{48C336A3-7422-4769-90A2-09FE28C38EDE}|Store Management System\\Store Management System.csproj|solutionrelative:store management system\\product.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{48C336A3-7422-4769-90A2-09FE28C38EDE}|Store Management System\\Store Management System.csproj|h:\\c# project for github\\store management system\\store management system\\productservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{48C336A3-7422-4769-90A2-09FE28C38EDE}|Store Management System\\Store Management System.csproj|solutionrelative:store management system\\productservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{48C336A3-7422-4769-90A2-09FE28C38EDE}|Store Management System\\Store Management System.csproj|h:\\c# project for github\\store management system\\store management system\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{48C336A3-7422-4769-90A2-09FE28C38EDE}|Store Management System\\Store Management System.csproj|solutionrelative:store management system\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{48C336A3-7422-4769-90A2-09FE28C38EDE}|Store Management System\\Store Management System.csproj|h:\\c# project for github\\store management system\\store management system\\product.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{48C336A3-7422-4769-90A2-09FE28C38EDE}|Store Management System\\Store Management System.csproj|solutionrelative:store management system\\product.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -26,7 +26,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 1,
+          "SelectedChildIndex": 3,
           "Children": [
             {
               "$type": "Document",
@@ -36,27 +36,27 @@
               "RelativeDocumentMoniker": "Store Management System\\MyException.cs",
               "ToolTip": "H:\\C# Project for GitHub\\Store Management System\\Store Management System\\MyException.cs",
               "RelativeToolTip": "Store Management System\\MyException.cs",
-              "ViewState": "AQIAAAUAAAAAAAAAAAAQwBoAAAAAAAAA",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAA0AAAAAAAAA",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-09-23T11:46:58.119Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 2,
               "Title": "ProductServices.cs",
               "DocumentMoniker": "H:\\C# Project for GitHub\\Store Management System\\Store Management System\\ProductServices.cs",
               "RelativeDocumentMoniker": "Store Management System\\ProductServices.cs",
               "ToolTip": "H:\\C# Project for GitHub\\Store Management System\\Store Management System\\ProductServices.cs",
               "RelativeToolTip": "Store Management System\\ProductServices.cs",
-              "ViewState": "AQIAAAAAAAAAAAAAAAAAABEAAAAJAAAA",
+              "ViewState": "AQIAAAcAAAAAAAAAAAAgwBEAAAALAAAA",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-09-21T11:29:56.402Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 3,
               "Title": "Product.cs",
               "DocumentMoniker": "H:\\C# Project for GitHub\\Store Management System\\Store Management System\\Product.cs",
               "RelativeDocumentMoniker": "Store Management System\\Product.cs",
@@ -69,13 +69,13 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 0,
               "Title": "Program.cs",
               "DocumentMoniker": "H:\\C# Project for GitHub\\Store Management System\\Store Management System\\Program.cs",
               "RelativeDocumentMoniker": "Store Management System\\Program.cs",
               "ToolTip": "H:\\C# Project for GitHub\\Store Management System\\Store Management System\\Program.cs",
               "RelativeToolTip": "Store Management System\\Program.cs",
-              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "ViewState": "AQIAAAgAAAAAAAAAAAAIwBIAAAAIAAAA",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-09-21T11:28:42.349Z",
               "EditorCaption": ""

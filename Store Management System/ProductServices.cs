@@ -15,7 +15,7 @@
             return true;
         }
         public bool Remove<T>(T value)
-        {
+        {  
             foreach (var item in products)
             {
                 if (value is int index)
