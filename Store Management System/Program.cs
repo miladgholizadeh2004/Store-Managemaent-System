@@ -22,7 +22,14 @@ while (true)
         {
             case 1:
                 {
-
+                    Console.WriteLine("==== Add Prodact ====");
+                    Console.WriteLine();
+                    Console.Write("Id : ");
+                   
+                    Console.Write("Name : ");
+                    Console.Write("Price : ");
+                    Console.Write("Stock : ");
+                    Console.Write("Category : ");
                 }
                 break;
             case 2:
