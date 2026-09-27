@@ -2,13 +2,12 @@
 {
     public class ProductServices
     {
-         public static List<Product> products = new List<Product>();
+         public  List<Product> products = new List<Product>();
         public bool Add(Product product)
         {
             foreach (var item in products)
             {
                 if (item.Id == product.Id)
-                    throw new MyException();
                     return false;
             }
             products.Add(product);
@@ -21,8 +20,10 @@
                 if (value is int index)
                 {
                     if (item.Id == index)
+                    {
                         products.Remove(item);
-                    return true;
+                        return true;
+                    }
                 }
                 if (value is string idnex1)
                 {
@@ -54,7 +55,7 @@
             }
             return null;
         }
-        public bool Edit<T>(T value, string name, double price, int Stock, string category)
+        public bool Edit<T>(T value,int id ,string name, double price, int Stock, string category)
         {
             foreach (var item in products)
             {
@@ -62,6 +63,9 @@
                 {
                     if (item.Id == index)
                     {
+                        if (item.Id == id)
+                            return false;
+                        item.Id = id;
                         item.Name = name;
                         item.Price = price;
                         item.Stock = Stock;
@@ -73,6 +77,9 @@
                 {
                     if (item.Name == idnex1)
                     {
+                        if (item.Id == id)
+                            return false;
+                        item.Id = id;
                         item.Name = name;
                         item.Price = price;
                         item.Stock = Stock;
