@@ -25,7 +25,7 @@ while (true)
                     Console.WriteLine("==== Add Prodact ====");
                     Console.WriteLine();
                     Console.Write("Id : ");
-                   
+                   int id = int.Parse(Console.ReadLine());
                     Console.Write("Name : ");
                     Console.Write("Price : ");
                     Console.Write("Stock : ");
