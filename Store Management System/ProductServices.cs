@@ -101,17 +101,17 @@
             }
             Console.WriteLine("The product is not available!");
         }
-        public bool IncreaseStock<T>(T id ,T name, int count)
+        public bool IncreaseStock<T>(T value, int count)
         {
            foreach( var item in products)
             {
-                if(id is int index)
+                if(value is int index)
                 {
                     if (item.Id == index)
                        item.Stock += count;
                     return true;
                 }
-                if (name is string idnex1)
+                if (value is string idnex1)
                 {
                     if (item.Name == idnex1)
                     {
@@ -122,6 +122,17 @@
             }
             return false;
         }
-
+        public bool DecreaseStock(string name, int count)
+        {
+            foreach(var item in products)
+            {
+                if(item.Name == name)
+                {
+                    item.Stock -= count;
+                    return true;
+                }
+            }
+            return false;
+        }
     }
 }

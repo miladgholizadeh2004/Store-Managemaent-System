@@ -40,7 +40,7 @@ while (true)
                     Console.Write("Category : ");
                     string category = Console.ReadLine();
                     Product product = new Product() {Id = id , Name = name , Price = praice , Stock = stock , Category = category };
-                   if( productServices.Add(product) == true)
+                   if(productServices.Add(product) == true)
                         Console.WriteLine("Prodact Added!");
                    else
                     {
@@ -57,7 +57,7 @@ while (true)
                 {
                     Console.WriteLine("==== Edit Prodact ====");
                     Console.WriteLine();
-                    Console.Write("Please Inpur Prodact Name or Product ID : ");
+                    Console.Write("Please Input Prodact Name or Product ID : ");
                     string value = Console.ReadLine();
 
                         if (int.TryParse(value, out int id1)) 
@@ -77,7 +77,7 @@ while (true)
                 {
                     Console.WriteLine("==== Remove Prodact ====");
                     Console.WriteLine();
-                    Console.Write("Please Inpur Prodact Name or Product ID : ");
+                    Console.Write("Please Input Prodact Name or Product ID : ");
                     string value = Console.ReadLine();
 
                     if(int.TryParse(value, out int id1))
@@ -101,7 +101,7 @@ while (true)
                 {
                     Console.WriteLine("==== Find Product ====");
                     Console.WriteLine();
-                    Console.Write($"Please Inpur Prodact Name or Product ID : ");
+                    Console.Write($"Please Input Prodact Name or Product ID : ");
                     string value = Console.ReadLine();  
                     if (int.TryParse(value, out int id1))
                     {
@@ -128,15 +128,84 @@ while (true)
                     Console.WriteLine("==== All Products ====");
                     Console.WriteLine();
                     productServices.ShowAll();
+                    continue1();
+                    continue;
                 }
                 break;
             case 6:
                 {
+                    Console.WriteLine("==== Buy Product ====");
+                    Console.WriteLine();
+                    Console.Write("Please Input Name Product : ");
+                    string name = Console.ReadLine();
+                    var result = productServices.Find<string>(name);
+                    if(result != null)
+                    {
+                        Console.WriteLine($"Name : {result.Name} | Price : {result.Price} | Stock : {result.Stock}");
+                        Console.WriteLine("------------------------------------------------------------------------");
+                        Console.Write($"Please enter the quantity of product {name} : ");
+                        if(int.TryParse(Console.ReadLine(),out int count))
+                        {
+                            Console.WriteLine($"The price of product {name} is {count} times {result.Price * count}; are you sure about your purchase? (1.Yes 2.No)");
+                            if (int.TryParse(Console.ReadLine(),out int value))
+                            {
+                                if(value == 1 && productServices.DecreaseStock(name,count) == true)
+                                {
+                                    Console.WriteLine("The product was purchased.");
+                                    continue1();
+                                    continue;
+                                }
+                                continue1();
+                                continue;
+                            }
 
+                        }    
+                    }
                 }
                 break;
             case 7:
                 {
+                    Console.WriteLine("==== IncreaseStock ==== ");
+                    Console.WriteLine();
+                    Console.Write($"Please Input Prodact Name or Product ID : ");
+                    var value = Console.ReadLine();
+                    if(int.TryParse(Console.ReadLine(),out int id))
+                    {
+                        var result2 = productServices.Find<int>(id);
+                        if(result2 != null)
+                        {
+                            Console.WriteLine($"ID : {result2.Id} | Name : {result2.Name} | Stock : {result2.Stock}");
+                            Console.WriteLine("-----------------------------------------------------------------");
+                            Console.Write($"Enter the quantity of the item you wish to add to product {result2.Name}: ");
+                            if(int.TryParse(Console.ReadLine(),out int scount))
+                            {
+                                var result1 = productServices.IncreaseStock(id,scount);
+                                if(result1 == true)
+                                {
+                                    Console.WriteLine("The product was successfully added.");
+                                    continue1();
+                                    continue;
+                                }
+                            }
+                        }
+                    }
+                    var result = productServices.Find<string>(value);
+                    if (result != null)
+                    {
+                        Console.WriteLine($"ID : {result.Id} | Name : {result.Name} | Stock : {result.Stock}");
+                        Console.WriteLine("-----------------------------------------------------------------");
+                        Console.Write($"Enter the quantity of the item you wish to add to product {result.Name}: ");
+                        if (int.TryParse(Console.ReadLine(), out int scount))
+                        {
+                            var result1 = productServices.IncreaseStock(value, scount);
+                            if (result1 == true)
+                            {
+                                Console.WriteLine("The product was successfully added.");
+                                continue1();
+                                continue;
+                            }
+                        }
+                    }
 
                 }
                 return;
