@@ -1,5 +1,7 @@
 ﻿using Store_Management_System;
 using System;
+using System.Data;
+using System.Security.Authentication;
 ProductServices productServices = new ProductServices();
 while (true)
 {
@@ -55,72 +57,77 @@ while (true)
                 {
                     Console.WriteLine("==== Edit Prodact ====");
                     Console.WriteLine();
-                    Console.WriteLine("Please Inpur Prodact Name or Product ID : ");
+                    Console.Write("Please Inpur Prodact Name or Product ID : ");
                     string value = Console.ReadLine();
-                    {
-                        if (int.TryParse(value, out int id))
+
+                        if (int.TryParse(value, out int id1)) 
                         {
-                              Product result = productServices.Find<int>(id);
-                            if (result != null)
-                                Console.WriteLine($"Name : {result.Name} | Price : {result.Price} | Stock : {result.Stock} | Category : {result.Category}");
-                            Console.WriteLine("----------------------------------------");
-                            Console.WriteLine("NewId : ");
-                            var newid = int.Parse(Console.ReadLine());
-                            Console.Write("NewName : ");
-                            var name = Console.ReadLine();
-                            Console.Write("NewPrice :");
-                            var price = int.Parse(Console.ReadLine());
-                            Console.Write("Stcok :");
-                            var stock = int.Parse(Console.ReadLine());
-                            Console.Write("Category :");
-                            var category = Console.ReadLine();
-                            if(productServices.Edit<int>(id,newid,name,price,stock,category) == true)
-                                 Console.WriteLine("Prodact Edited!");
-                            Console.WriteLine("The entered ID is already in use; please enter a different ID.");
+                            DisPaly<int>(id1, out int newid1, out string name1,out int price1, out int stock1, out string category1);
                             Console.WriteLine("Press eny key to continue...");
                             Console.ReadKey();
                             continue;
                         }
-                        Product result = productServices.Find<string>(value);
-                        if (result != null)
-                            Console.WriteLine($"Name : {result.Name} | Price : {result.Price} | Stock : {result.Stock} | Category : {result.Category}");
-                        Console.WriteLine("----------------------------------------");
-                        Console.WriteLine("NewId : ");
-                        var newid = int.Parse(Console.ReadLine());
-                        Console.Write("NewName : ");
-                        var name = Console.ReadLine();
-                        Console.Write("NewPrice :");
-                        var price = int.Parse(Console.ReadLine());
-                        Console.Write("Stcok :");
-                        var stock = int.Parse(Console.ReadLine());
-                        Console.Write("Category :");
-                        var category = Console.ReadLine();
-                        if (productServices.Edit<int>(id, newid, name, price, stock, category) == true)
-                            Console.WriteLine("Prodact Edited!");
-                        Console.WriteLine("The entered ID is already in use; please enter a different ID.");
-                        Console.WriteLine("Press eny key to continue...");
-                        Console.ReadKey();
+                        DisPaly<string>(value, out int newid, out string name, out int price, out int stock, out string category);
+                        continue1();
                         continue;
 
-
-                    }
                 }
                 break;
             case 3:
                 {
                     Console.WriteLine("==== Remove Prodact ====");
                     Console.WriteLine();
-                    Console.WriteLine();
+                    Console.Write("Please Inpur Prodact Name or Product ID : ");
+                    string value = Console.ReadLine();
+
+                    if(int.TryParse(value, out int id1))
+                    {
+                        if(productServices.Remove<int>(id1) == true)
+                        {
+                            Console.WriteLine("Product Removed!");
+                            continue1();
+                            continue;
+                        }
+                        else
+                        {
+                            Console.WriteLine("The entered ID or name does not exist.");
+                            continue1();
+                            continue;
+                        }
+                    }
                 }
                 break;
             case 4:
                 {
+                    Console.WriteLine("==== Find Product ====");
+                    Console.WriteLine();
+                    Console.Write($"Please Inpur Prodact Name or Product ID : ");
+                    string value = Console.ReadLine();  
+                    if (int.TryParse(value, out int id1))
+                    {
+                        var result = productServices.Find<int>(id1);
+                        if(result != null)
+                        {
+                            Console.WriteLine($"Id : {result.Id} | Name : {result.Name} Price : {result.Price} | Stock : {result.Stock} | Category : {result.Category}");
+                            Console.WriteLine();
+                            continue1();
+                            continue;
+                        }
+                        else
+                        {
+                            Console.WriteLine("The product you are looking for was not found!");
+                            continue1();
+                            continue;
+                        }
+                    }
 
                 }
                 break;
             case 5:
                 {
-
+                    Console.WriteLine("==== All Products ====");
+                    Console.WriteLine();
+                    productServices.ShowAll();
                 }
                 break;
             case 6:
@@ -148,4 +155,42 @@ while (true)
         Console.WriteLine("Press eny Key to continue...");
         Console.ReadKey();
     }
+}
+ void DisPaly<T>(T value,out int newid,out string name , out int price, out int stock ,  out string category)
+ {
+    Product result = productServices.Find<T>(value);
+    if (result != null)
+    {
+        Console.WriteLine($"ID : {result.Id} | Name : {result.Name} | Price : {result.Price} | Stock : {result.Stock} | Category : {result.Category}");
+        Console.WriteLine("----------------------------------------");
+        Console.Write("NewId : ");
+        newid = int.Parse(Console.ReadLine());
+        Console.Write("NewName : ");
+        name = Console.ReadLine();
+        Console.Write("NewPrice :");
+        price = int.Parse(Console.ReadLine());
+        Console.Write("Stcok :");
+        stock = int.Parse(Console.ReadLine());
+        Console.Write("Category :");
+        category = Console.ReadLine();
+        if (productServices.Edit<T>(value, newid, name, price, stock, category) == true)
+        {
+            Console.WriteLine("Prodact Edited!");
+        }
+        else
+        {
+            Console.WriteLine("The entered ID is already in use; please enter a different ID.");
+        }
+    }
+    Console.WriteLine("Your inpur is not Valid!");
+    newid = 0;
+    name = "";
+    price = 0;
+    stock = 0;
+    category = "";
+ }
+static void continue1()
+{
+    Console.WriteLine("Press eny key to continue...");
+    Console.ReadKey();
 }

@@ -92,10 +92,14 @@
         }
         public void ShowAll()
         {
-            foreach(var item in products)
+            if (products != null)
             {
-                Console.WriteLine($"Name : {item.Name} | Price : {item.Price} | Stock : {item.Stock} | Category : {item.Category}");
+                foreach (var item in products)
+                {
+                    Console.WriteLine($"{products.Count + 1} | Name : {item.Name} | Price : {item.Price} | Stock : {item.Stock} | Category : {item.Category}");
+                }
             }
+            Console.WriteLine("The product is not available!");
         }
         public bool IncreaseStock<T>(T id ,T name, int count)
         {
