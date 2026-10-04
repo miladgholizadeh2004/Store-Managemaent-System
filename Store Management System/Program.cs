@@ -2,14 +2,14 @@
 using System;
 using System.Data;
 using System.Security.Authentication;
-ProductServices productServices = new ProductServices();
+IProductServices productServices = new ProductServices();
 while (true)
 {
     try
     {
         Console.Clear();
         Console.WriteLine("==== Store Management System ====");
-        Console.WriteLine($"total prodact : {productServices.products.Count}");
+        Console.WriteLine($"total prodact : {productServices.Count()}");
         Console.WriteLine("----------------------------------");
         Console.WriteLine("1. Add Prodact");
         Console.WriteLine("2. Edit Prodact");

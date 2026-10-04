@@ -1,9 +1,9 @@
 ﻿namespace Store_Management_System
 {
-    public class ProductServices
+    public class ProductServices : IProductServices
     {
-         public  List<Product> products = new List<Product>();
-        public bool Add(Product product)
+        List<Product> products = new List<Product>();
+        bool IProductServices.Add(Product product)
         {
             foreach (var item in products)
             {
@@ -13,7 +13,7 @@
             products.Add(product);
             return true;
         }
-        public bool Remove<T>(T value)
+        bool IProductServices.Remove<T>(T value)
         {  
             foreach (var item in products)
             {
@@ -36,7 +36,7 @@
             }
             return false;
         }
-        public Product Find<T>(T value)
+         Product IProductServices.Find<T>(T value)
         {
             foreach (var item in products)
             {
@@ -55,7 +55,7 @@
             }
             return null;
         }
-        public bool Edit<T>(T value,int id ,string name, double price, int Stock, string category)
+        bool IProductServices.Edit<T>(T value,int id ,string name, double price, int Stock, string category)
         {
             foreach (var item in products)
             {
@@ -90,18 +90,26 @@
             }
             return false;
         }
-        public void ShowAll()
+        void IProductServices.ShowAll()
         {
+            if (products.Count == 0)
+            {
+                Console.WriteLine("The product is not available!");
+            }
+
+            int count = 1;
             if (products != null)
             {
                 foreach (var item in products)
                 {
-                    Console.WriteLine($"{products.Count + 1} | Name : {item.Name} | Price : {item.Price} | Stock : {item.Stock} | Category : {item.Category}");
+                    Console.WriteLine($"{count}. Name : {item.Name} | Price : {item.Price} | Stock : {item.Stock} | Category : {item.Category}");
+                    Console.WriteLine();
+                    count++;
                 }
             }
-            Console.WriteLine("The product is not available!");
+           
         }
-        public bool IncreaseStock<T>(T value, int count)
+        bool IProductServices.IncreaseStock<T>(T value, int count)
         {
            foreach( var item in products)
             {
@@ -122,7 +130,7 @@
             }
             return false;
         }
-        public bool DecreaseStock(string name, int count)
+        bool IProductServices.DecreaseStock(string name, int count)
         {
             foreach(var item in products)
             {
@@ -133,6 +141,11 @@
                 }
             }
             return false;
+        }
+
+        public int Count()
+        {
+            return products.Count;
         }
     }
 }
