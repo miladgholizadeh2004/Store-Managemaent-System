@@ -1,4 +1,4 @@
-﻿namespace Store_Management_System
+﻿namespace Store_Management_System.Model
 {
     public class Product
     {
