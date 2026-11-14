@@ -1,12 +1,157 @@
 {
   "Version": 1,
   "WorkspaceRootPath": "H:\\C# Project for GitHub\\Store Management System\\",
-  "Documents": [],
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{48C336A3-7422-4769-90A2-09FE28C38EDE}|Store Management System\\Store Management System.csproj|h:\\c# project for github\\store management system\\store management system\\services\\orderservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{48C336A3-7422-4769-90A2-09FE28C38EDE}|Store Management System\\Store Management System.csproj|solutionrelative:store management system\\services\\orderservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{48C336A3-7422-4769-90A2-09FE28C38EDE}|Store Management System\\Store Management System.csproj|h:\\c# project for github\\store management system\\store management system\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{48C336A3-7422-4769-90A2-09FE28C38EDE}|Store Management System\\Store Management System.csproj|solutionrelative:store management system\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{48C336A3-7422-4769-90A2-09FE28C38EDE}|Store Management System\\Store Management System.csproj|h:\\c# project for github\\store management system\\store management system\\model\\order.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{48C336A3-7422-4769-90A2-09FE28C38EDE}|Store Management System\\Store Management System.csproj|solutionrelative:store management system\\model\\order.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{48C336A3-7422-4769-90A2-09FE28C38EDE}|Store Management System\\Store Management System.csproj|h:\\c# project for github\\store management system\\store management system\\model\\customer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{48C336A3-7422-4769-90A2-09FE28C38EDE}|Store Management System\\Store Management System.csproj|solutionrelative:store management system\\model\\customer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{48C336A3-7422-4769-90A2-09FE28C38EDE}|Store Management System\\Store Management System.csproj|h:\\c# project for github\\store management system\\store management system\\services\\jsonstorage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{48C336A3-7422-4769-90A2-09FE28C38EDE}|Store Management System\\Store Management System.csproj|solutionrelative:store management system\\services\\jsonstorage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{48C336A3-7422-4769-90A2-09FE28C38EDE}|Store Management System\\Store Management System.csproj|h:\\c# project for github\\store management system\\store management system\\services\\productservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{48C336A3-7422-4769-90A2-09FE28C38EDE}|Store Management System\\Store Management System.csproj|solutionrelative:store management system\\services\\productservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{48C336A3-7422-4769-90A2-09FE28C38EDE}|Store Management System\\Store Management System.csproj|h:\\c# project for github\\store management system\\store management system\\services\\customerservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{48C336A3-7422-4769-90A2-09FE28C38EDE}|Store Management System\\Store Management System.csproj|solutionrelative:store management system\\services\\customerservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{48C336A3-7422-4769-90A2-09FE28C38EDE}|Store Management System\\Store Management System.csproj|h:\\c# project for github\\store management system\\store management system\\iservices\\icustomerservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{48C336A3-7422-4769-90A2-09FE28C38EDE}|Store Management System\\Store Management System.csproj|solutionrelative:store management system\\iservices\\icustomerservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
   "DocumentGroupContainers": [
     {
       "Orientation": 0,
       "VerticalTabListWidth": 256,
-      "DocumentGroups": []
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "JsonStorage.cs",
+              "DocumentMoniker": "H:\\C# Project for GitHub\\Store Management System\\Store Management System\\Services\\JsonStorage.cs",
+              "RelativeDocumentMoniker": "Store Management System\\Services\\JsonStorage.cs",
+              "ToolTip": "H:\\C# Project for GitHub\\Store Management System\\Store Management System\\Services\\JsonStorage.cs",
+              "RelativeToolTip": "Store Management System\\Services\\JsonStorage.cs",
+              "ViewState": "AQIAAA0AAAAAAAAAAAAAAAcAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-03T14:33:36.099Z",
+              "IsPinned": true,
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "OrderServices.cs",
+              "DocumentMoniker": "H:\\C# Project for GitHub\\Store Management System\\Store Management System\\Services\\OrderServices.cs",
+              "RelativeDocumentMoniker": "Store Management System\\Services\\OrderServices.cs",
+              "ToolTip": "H:\\C# Project for GitHub\\Store Management System\\Store Management System\\Services\\OrderServices.cs",
+              "RelativeToolTip": "Store Management System\\Services\\OrderServices.cs",
+              "ViewState": "AQIAADUAAAAAAAAAAAAIwA8AAAAJAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-04T07:09:47.599Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Order.cs",
+              "DocumentMoniker": "H:\\C# Project for GitHub\\Store Management System\\Store Management System\\Model\\Order.cs",
+              "RelativeDocumentMoniker": "Store Management System\\Model\\Order.cs",
+              "ToolTip": "H:\\C# Project for GitHub\\Store Management System\\Store Management System\\Model\\Order.cs",
+              "RelativeToolTip": "Store Management System\\Model\\Order.cs",
+              "ViewState": "AQIAAAQAAAAAAAAAAAAuwBIAAABiAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-04T07:08:52.402Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Program.cs",
+              "DocumentMoniker": "H:\\C# Project for GitHub\\Store Management System\\Store Management System\\Program.cs",
+              "RelativeDocumentMoniker": "Store Management System\\Program.cs",
+              "ToolTip": "H:\\C# Project for GitHub\\Store Management System\\Store Management System\\Program.cs",
+              "RelativeToolTip": "Store Management System\\Program.cs",
+              "ViewState": "AQIAAIABAAAAAAAAAAAAAJ8BAABXAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-03T14:45:13.436Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "ICustomerServices.cs",
+              "DocumentMoniker": "H:\\C# Project for GitHub\\Store Management System\\Store Management System\\IServices\\ICustomerServices.cs",
+              "RelativeDocumentMoniker": "Store Management System\\IServices\\ICustomerServices.cs",
+              "ToolTip": "H:\\C# Project for GitHub\\Store Management System\\Store Management System\\IServices\\ICustomerServices.cs",
+              "RelativeToolTip": "Store Management System\\IServices\\ICustomerServices.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAoAAAAbAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-03T16:04:18.921Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Customer.cs",
+              "DocumentMoniker": "H:\\C# Project for GitHub\\Store Management System\\Store Management System\\Model\\Customer.cs",
+              "RelativeDocumentMoniker": "Store Management System\\Model\\Customer.cs",
+              "ToolTip": "H:\\C# Project for GitHub\\Store Management System\\Store Management System\\Model\\Customer.cs",
+              "RelativeToolTip": "Store Management System\\Model\\Customer.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-03T16:04:11.755Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "ProductServices.cs",
+              "DocumentMoniker": "H:\\C# Project for GitHub\\Store Management System\\Store Management System\\Services\\ProductServices.cs",
+              "RelativeDocumentMoniker": "Store Management System\\Services\\ProductServices.cs",
+              "ToolTip": "H:\\C# Project for GitHub\\Store Management System\\Store Management System\\Services\\ProductServices.cs",
+              "RelativeToolTip": "Store Management System\\Services\\ProductServices.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAsAAAA6AAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-03T14:50:35.459Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "CustomerServices.cs",
+              "DocumentMoniker": "H:\\C# Project for GitHub\\Store Management System\\Store Management System\\Services\\CustomerServices.cs",
+              "RelativeDocumentMoniker": "Store Management System\\Services\\CustomerServices.cs",
+              "ToolTip": "H:\\C# Project for GitHub\\Store Management System\\Store Management System\\Services\\CustomerServices.cs",
+              "RelativeToolTip": "Store Management System\\Services\\CustomerServices.cs",
+              "ViewState": "AQIAAAMAAAAAAAAAAAAiwC8AAAA5AAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-03T14:25:30.525Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
     }
   ]
 }

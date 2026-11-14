@@ -1,14 +1,22 @@
 ﻿using Store_Management_System.IServices;
 using Store_Management_System.Model;
+using System.Collections.Concurrent;
 
 namespace Store_Management_System.Services
 {
     public class ProductServices : IProductServices
     {
+       
+        IOrderServices OrderServices = new OrderServices();
         public ProductHandler productAdded { get; set; }
         public ProductHandler productRemoved { get; set; }
         public ProductHandler productBuy { get; set; }
-        List<Product> products = new List<Product>();
+        List<Product> products;
+
+        public ProductServices()
+        {
+            products = JsonStorage.Load<Product>("products.json");
+        }
 
         bool IProductServices.Add(Product product)
         {
@@ -18,6 +26,7 @@ namespace Store_Management_System.Services
                     return false;
             }
             products.Add(product);
+            JsonStorage.Save("products.json", products);
             productAdded?.Invoke(product);
             return true;
         }
@@ -30,13 +39,14 @@ namespace Store_Management_System.Services
             }
             else if (value is string name)
             {
-                product = products.Find(r => r.Name == name);
+                product = products.Find(r => r.Name.Equals(name,StringComparison.OrdinalIgnoreCase));
             }
             if (product == null)
             {
                 return false;
             }
             products.Remove(product);
+            JsonStorage.Save("products.json", products);
             return true;
         }
         Product IProductServices.Find<T>(T value)
@@ -47,7 +57,7 @@ namespace Store_Management_System.Services
             }
             if (value is string name)
             {
-                return products.Find(f => f.Name == name);
+                return products.Find(f => f.Name.Equals(name, StringComparison.OrdinalIgnoreCase));
             }
             return null;
         }
@@ -66,6 +76,8 @@ namespace Store_Management_System.Services
                         item.Price = price;
                         item.Stock = Stock;
                         item.Category = category;
+                        JsonStorage.Save("products.json", products);
+
                         return true;
                     }
                 }
@@ -80,6 +92,8 @@ namespace Store_Management_System.Services
                         item.Price = price;
                         item.Stock = Stock;
                         item.Category = category;
+                        JsonStorage.Save("products.json", products);
+
                         return true;
                     }
                 }
@@ -115,7 +129,7 @@ namespace Store_Management_System.Services
             }
             else if (value is string name)
             {
-                product = products.Find(p => p.Name == name);
+                product = products.Find(p => p.Name.Equals(name, StringComparison.OrdinalIgnoreCase));
             }
 
             if (product == null)
@@ -124,19 +138,21 @@ namespace Store_Management_System.Services
             }
 
             product.Stock += count;
+            JsonStorage.Save("products.json", products);
+
             return true;
         }
         bool IProductServices.DecreaseStock(string name, int count)
         {
-            Product product = null;
+            var product = products.Find(d => d.Name.Equals(name, StringComparison.OrdinalIgnoreCase));
 
-            product = products.Find(d => d.Name == name);
-
-            if (product == null)
-            {
+            if (product == null || count <= 0 || product.Stock < count)
                 return false;
-            }
+
             product.Stock -= count;
+            JsonStorage.Save("products.json", products);
+
+            productBuy?.Invoke(product);
             return true;
         }
 

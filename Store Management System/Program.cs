@@ -7,18 +7,24 @@ using System.Data;
 using System.Data.SqlTypes;
 using System.Runtime.InteropServices;
 using System.Security.Authentication;
+IOrderServices order = new OrderServices();
 IProductServices productServices = new ProductServices();
+ICustomerServices customer = new CustomerServices();
 productServices.productAdded += ProductAdded1;
 productServices.productRemoved += ProductRemoved1;
 productServices.productBuy += ProductBuy1;
 
+Customer? currentCustomer = null;
+
 while (true)
 {
+    Console.Clear();
     Console.WriteLine("====================================");
     Console.WriteLine("       Stroe Managmant System       ");
     Console.WriteLine("====================================");
+    Console.WriteLine($"Total Customers : {customer.Count}");
     Console.WriteLine("1. Admin Login");
-    Console.WriteLine("2. Customer Register");
+    Console.WriteLine("2. Customer Register +");
     Console.WriteLine("3. Customer Login");
     Console.WriteLine("0. Exit");
 
@@ -26,7 +32,7 @@ while (true)
     Console.Write("Selected an Optione : ");
 
     var select = Console.ReadLine();
-
+    Console.Clear();
     switch (select)
     {
         case "1":
@@ -47,9 +53,9 @@ while (true)
                         Console.WriteLine("3. Remove Prodact");
                         Console.WriteLine("4. Find Prodact");
                         Console.WriteLine("5. Show All Prodact");
-                        Console.WriteLine("6. Buy Prodact");
-                        Console.WriteLine("7. Increase Stock");
-                        Console.WriteLine("8. Logout");
+                        Console.WriteLine("6. Increase Stock");
+                        Console.WriteLine("7. Logout");
+                        Console.WriteLine("8. ShowAllCustomer");
                         Console.WriteLine("0. Exit");
                         Console.WriteLine();
                         Console.Write("Select Item : ");
@@ -65,17 +71,16 @@ while (true)
                                     Console.Write("Id : ");
                                     int id = int.Parse(Console.ReadLine());
                                     Console.Write("Name : ");
-                                    string name = Console.ReadLine();
+                                    string? name = Console.ReadLine();
                                     Console.Write("Price : ");
                                     int praice = int.Parse(Console.ReadLine());
                                     Console.Write("Stock : ");
                                     int stock = int.Parse(Console.ReadLine());
                                     Console.Write("Category : ");
-                                    string category = Console.ReadLine();
+                                    string? category = Console.ReadLine();
                                     Product product = new Product() { Id = id, Name = name, Price = praice, Stock = stock, Category = category };
                                     if (productServices.Add(product) == true)
                                     {
-                                        ProductAdded1(product);
                                         continue1();
                                         continue;
                                     }
@@ -89,13 +94,13 @@ while (true)
 
 
                                 }
-                                break;
+
                             case 2:
                                 {
                                     Console.WriteLine("==== Edit Prodact ====");
                                     Console.WriteLine();
                                     Console.Write("Please Input Prodact Name or Product ID : ");
-                                    string value = Console.ReadLine();
+                                    string value = Console.ReadLine().Trim();
 
                                     if (int.TryParse(value, out int id1))
                                     {
@@ -115,7 +120,7 @@ while (true)
                                     Console.WriteLine("==== Remove Prodact ====");
                                     Console.WriteLine();
                                     Console.Write("Please Input Prodact Name or Product ID : ");
-                                    string value = Console.ReadLine();
+                                    string value = Console.ReadLine().Trim();
 
                                     if (int.TryParse(value, out int id1))
                                     {
@@ -172,45 +177,13 @@ while (true)
                                     continue1();
                                     continue;
                                 }
-                                break;
                             case 6:
-                                {
-                                    Console.WriteLine("==== Buy Product ====");
-                                    Console.WriteLine();
-                                    Console.Write("Please Input Name Product : ");
-                                    string name = Console.ReadLine();
-                                    var result = productServices.Find<string>(name);
-                                    if (result != null)
-                                    {
-                                        Console.WriteLine($"Name : {result.Name} | Price : {result.Price} | Stock : {result.Stock}");
-                                        Console.WriteLine("------------------------------------------------------------------------");
-                                        Console.Write($"Please enter the quantity of product {name} : ");
-                                        if (int.TryParse(Console.ReadLine(), out int count))
-                                        {
-                                            Console.WriteLine($"The price of product {name} is {count} times {result.Price * count}; are you sure about your purchase? (1.Yes 2.No)");
-                                            if (int.TryParse(Console.ReadLine(), out int value))
-                                            {
-                                                if (value == 1 && productServices.DecreaseStock(name, count) == true)
-                                                {
-                                                    Console.WriteLine("The product was purchased.");
-                                                    continue1();
-                                                    continue;
-                                                }
-                                                continue1();
-                                                continue;
-                                            }
-
-                                        }
-                                    }
-                                }
-                                break;
-                            case 7:
                                 {
                                     Console.WriteLine("==== IncreaseStock ==== ");
                                     Console.WriteLine();
                                     Console.Write($"Please Input Prodact Name or Product ID : ");
                                     var value = Console.ReadLine();
-                                    if (int.TryParse(Console.ReadLine(), out int id))
+                                    if (int.TryParse(value.Trim(), out int id))
                                     {
                                         var result2 = productServices.Find<int>(id);
                                         if (result2 != null)
@@ -218,7 +191,7 @@ while (true)
                                             Console.WriteLine($"ID : {result2.Id} | Name : {result2.Name} | Stock : {result2.Stock}");
                                             Console.WriteLine("-----------------------------------------------------------------");
                                             Console.Write($"Enter the quantity of the item you wish to add to product {result2.Name}: ");
-                                            if (int.TryParse(Console.ReadLine(), out int scount))
+                                            if (int.TryParse(Console.ReadLine().Trim(), out int scount))
                                             {
                                                 var result1 = productServices.IncreaseStock(id, scount);
                                                 if (result1 == true)
@@ -230,30 +203,43 @@ while (true)
                                             }
                                         }
                                     }
-                                    var result = productServices.Find<string>(value);
-                                    if (result != null)
+                                    else
                                     {
-                                        Console.WriteLine($"ID : {result.Id} | Name : {result.Name} | Stock : {result.Stock}");
-                                        Console.WriteLine("-----------------------------------------------------------------");
-                                        Console.Write($"Enter the quantity of the item you wish to add to product {result.Name}: ");
-                                        if (int.TryParse(Console.ReadLine(), out int scount))
+                                        var result = productServices.Find<string>(value);
+                                        if (result != null)
                                         {
-                                            var result1 = productServices.IncreaseStock(value, scount);
-                                            if (result1 == true)
+                                            Console.WriteLine($"ID : {result.Id} | Name : {result.Name} | Stock : {result.Stock}");
+                                            Console.WriteLine("-----------------------------------------------------------------");
+                                            Console.Write($"Enter the quantity of the item you wish to add to product {result.Name}: ");
+                                            if (int.TryParse(Console.ReadLine(), out int scount))
                                             {
-                                                Console.WriteLine("The product was successfully added.");
-                                                continue1();
-                                                continue;
+                                                var result1 = productServices.IncreaseStock(value, scount);
+                                                if (result1 == true)
+                                                {
+                                                    Console.WriteLine("The product was successfully added.");
+                                                    continue1();
+                                                    continue;
+                                                }
                                             }
                                         }
                                     }
 
                                 }
                                 break;
-                            case 8:
+                            case 7:
                                 adminarea = false;
                                 break;
 
+                            case 8:
+                                {
+                                    Console.WriteLine("==== All Customres =====");
+                                    customer.AllCustomer();
+
+                                    continue1();
+                                    continue;
+                                    
+                                }
+                                break;
                             case 0:
                                 {
 
@@ -278,12 +264,204 @@ while (true)
             break;
         case "2":
             {
-
+                Console.WriteLine("==================================");
+                Console.WriteLine("        CUSTOMER RIGESTER         ");
+                Console.WriteLine("=================================="); // xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+                Console.WriteLine();
+                Console.Write("Name : ");
+                string name = Console.ReadLine().Trim();
+                Console.Write("UserName : ");
+                string username = Console.ReadLine();
+                Console.Write("PassWord : ");
+                string password = Console.ReadLine();
+                if(string.IsNullOrWhiteSpace(name) || string.IsNullOrWhiteSpace(username) || string.IsNullOrWhiteSpace(password))
+                {
+                    Console.WriteLine("All fields are required.");
+                    continue1();
+                    break;
+                }
+                Customer customer1 = new Customer()
+                {
+                    Name = name,
+                    Username = username,
+                    Password = password
+                };
+                if(customer.Register(customer1))
+                {
+                    Console.WriteLine("Registration successful!");
+                    Console.WriteLine($"Your Custmoer ID : {customer1.CustomerId}");
+                }
+                else
+                {
+                    Console.WriteLine("This username is already registered.");
+                }
+                continue1();
+                continue;
             }
-            break;
+           
         case "3":
             {
+                Console.WriteLine("==== Customer Login ====");
 
+                Console.Write("Username: ");
+                string username = Console.ReadLine();
+
+                Console.Write("Password: ");
+                string password = Console.ReadLine();
+
+                currentCustomer = customer.Login(username, password);
+                
+                if (currentCustomer == null)
+                {
+                    Console.WriteLine("Invalid username or password.");
+                    continue1();
+                    continue;
+                }
+                Console.Clear();
+                bool outwhile = true;
+                int resultx =  customer.CustomerId(currentCustomer.Username);
+                    Console.WriteLine($"Welcome, {currentCustomer.Name} Your Id is : {resultx}!");
+                while (outwhile)
+                {
+                    Console.WriteLine("==================================");
+                    Console.WriteLine("           CUSTOMER PANEL         ");
+                    Console.WriteLine("==================================");
+                    Console.WriteLine();
+                    Console.WriteLine("1. Show All Products");
+                    Console.WriteLine("2. Find Product");
+                    Console.WriteLine("3. Buy Product");
+                    Console.WriteLine("4. My Order");
+                    Console.WriteLine("5. Deleted Account");
+                    Console.WriteLine("0. Logout");
+                    Console.WriteLine();
+                    Console.Write("Selected Item : ");
+
+                    var result = Console.ReadLine();
+                    Console.Clear();
+                    switch (result)
+                    {
+                        case "1":
+                            {
+                                Console.WriteLine("==== All Products ====");
+                                Console.WriteLine();
+                                productServices.ShowAll();
+                                continue1();
+                                continue;
+                            }
+                        case "2":
+                            {
+                                
+                                Console.WriteLine("==== Find Product ====");
+                                Console.WriteLine();
+                                Console.Write($"Please Input Prodact Name or Product ID : ");
+                                string value = Console.ReadLine().Trim();
+                                if (int.TryParse(value, out int id1))
+                                {
+                                    var result1 = productServices.Find<int>(id1);
+                                    if (result1 != null)
+                                    {
+                                        Console.WriteLine($"Id : {result1.Id} | Name : {result1.Name} Price : {result1.Price} | Stock : {result1.Stock} | Category : {result1.Category}");
+                                        Console.WriteLine();
+                                        continue1();
+                                        continue;
+                                    }
+                                    else
+                                    {
+                                        Console.WriteLine("The product you are looking for was not found!");
+                                        continue1();
+                                        continue;
+                                    }
+                                }
+                                else
+                                {
+                                   var result2 = productServices.Find<string>(value);
+                                    if(result2 != null)
+                                    {
+                                        Console.WriteLine($"Id : {result2.Id} | Name : {result2.Name} Price : {result2.Price} | Stock : {result2.Stock} | Category : {result2.Category}");
+                                        Console.WriteLine();
+                                        continue1();
+                                        continue;
+                                    }
+                                    else
+                                    {
+                                        Console.WriteLine("The product you are looking for was not found!");
+                                        continue1();
+                                        continue;
+                                    }
+                                }
+
+                            }
+                        case "3":
+                            {
+                                Console.WriteLine("==== Buy Product ====");
+                                Console.WriteLine();
+                                Console.Write("Please Input Name Product : ");
+                                string name = Console.ReadLine();
+                                var result1 = productServices.Find<string>(name);
+                                if (result1 != null)
+                                {
+                                    Console.WriteLine($"Name : {result1.Name} | Price : {result1.Price} | Stock : {result1.Stock}");
+                                    Console.WriteLine("------------------------------------------------------------------------");
+                                    Console.Write($"Please enter the quantity of product {name} : ");
+                                    if (int.TryParse(Console.ReadLine(), out int count))
+                                    {
+                                        Console.WriteLine($"The price of product {name} is {count} times {result1.Price * count}; are you sure about your purchase? (1.Yes 2.No)");
+                                        if (int.TryParse(Console.ReadLine(), out int value))
+                                        {
+                                            if (value == 1 && productServices.DecreaseStock(name, count) == true)
+                                            {
+                                                Order order1 = new Order(resultx, result1.Id, result1.Name, result1.Price, count);
+
+                                                order.AddOrder(order1);
+                                                Console.WriteLine("The product was purchased.");
+                                                continue1();
+                                                continue;
+                                            }
+                                            continue1();
+                                            continue;
+                                        }
+
+                                    }
+                                    else if(result == null)
+                                    {
+                                        Console.WriteLine("Your inpur is not Valid!");
+                                        continue1();
+                                        continue;
+                                    }
+                                }
+                            }
+                            break;
+                        case "4":
+                            {
+                                Console.WriteLine("===== MyOrder =====");
+                                order.ShowCustomerOrder(currentCustomer.CustomerId);
+                                continue1();
+                                continue;
+
+                            }
+
+                        case "5":
+                            {
+                                Console.Write("Are you Sure Deleted Account?(1.yes , 2.No) : ");
+                                if(int.TryParse(Console.ReadLine(),out int result1))
+                                {
+                                    if(result1 == 1)
+                                    {
+                                        customer.DeletedAccount(resultx, currentCustomer.Name);
+                                        Console.WriteLine("Your Account is Deleted!");
+                                        break;
+                                    }
+                                    continue1();
+                                    continue;
+                                }
+                                
+                            }
+                            break;
+                        case "0":
+                            outwhile = false;
+                            break;
+                    }
+                }
             }
             break;
         case "0":
